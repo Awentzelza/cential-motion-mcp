@@ -1,0 +1,43 @@
+# fly.toml — cential-motion-mcp
+#
+# Always-on so the claude.ai connector responds instantly (MCP requests
+# are user-initiated; cold-start lag is bad UX). One shared-cpu-1x VM
+# at 256 MB is plenty for v1 traffic.
+#
+# Pick `primary_region` close to where the Cential team works.
+
+app = 'cential-motion-mcp'
+primary_region = 'iad'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  PORT = '3000'
+  NODE_ENV = 'production'
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    path = '/health'
+    protocol = 'http'
+    timeout = '5s'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
+
+# Notes:
+# - Set secrets (not [env]!) with:
+#     fly secrets set SUPABASE_URL=... SUPABASE_SERVICE_KEY=... ENCRYPTION_KEY=... PUBLIC_URL=https://cential-motion-mcp.fly.dev
+# - PUBLIC_URL must match the Fly hostname Fly assigns you (default:
+#   https://<app-name>.fly.dev).
