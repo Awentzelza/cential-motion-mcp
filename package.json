@@ -1,0 +1,40 @@
+{
+  "name": "cential-motion-mcp",
+  "version": "0.1.0",
+  "description": "Remote MCP server that wraps the Motion API (usemotion.com) for multi-user use via claude.ai custom connectors. Each user authenticates with their own Motion API key.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "node --import tsx --experimental-test-module-mocks --test test/*.test.ts",
+    "test:single": "node --import tsx --experimental-test-module-mocks --test",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'No linter configured yet — typecheck covers most.'"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.2",
+    "@supabase/supabase-js": "^2.49.4",
+    "hono": "^4.6.14",
+    "@hono/node-server": "^1.13.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "keywords": [
+    "mcp",
+    "motion",
+    "usemotion",
+    "claude",
+    "claude-connector"
+  ],
+  "license": "MIT",
+  "author": "Andre Wentzel <andre.wentzel@centialconsulting.com>"
+}
